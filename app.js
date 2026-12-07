@@ -32,8 +32,10 @@ function sentinel(el){
   el.parentNode.insertBefore(s,el);SN.set(s,el);SENT.push(s);return s;
 }
 /* Home page: every section reveals as ONE group (all of its elements together), in page order.
-   GB = design-y where each section starts: hero, landing, thiệp, social, poster, 10 ngày, quy trình, giúp bạn, about, FAQ */
-var GB=[0,1345,3200,5360,6955,9015,11112,12980,14200,15836,16500];
+   Each project section is two groups: its title first, then its images together with the "Xem thêm dự án" button.
+   GB = design-y where each group starts: hero | landing title, images | thiệp title, images | social title, images |
+   poster title, images | 10 ngày title, images | quy trình | giúp bạn | about | FAQ */
+var GB=[0,1345,1700,3110,4300,5360,6000,6955,7950,9015,9900,11112,12980,14200,15836,16500];
 var hst=$('#hstage'),GR=[];
 function grp(el){var y=parseFloat(el.style.getPropertyValue('--y'))||0;for(var i=GB.length-2;i>0;i--)if(y>=GB[i])return i;return 0}
 function setIn(t,on){if(t.length!==undefined&&!t.classList){for(var i=0;i<t.length;i++)t[i].classList.toggle('in',on)}else t.classList.toggle('in',on)}
@@ -44,6 +46,8 @@ if('IntersectionObserver' in window){
     if(hst&&hst.contains(el)){var g=grp(el);(GR[g]=GR[g]||[]).push(el)}
     else io.observe(sentinel(el));
   });
+  /* images + "Xem thêm dự án" follow their title: when both are on screen together the title plays first */
+  [2,4,6,8,10].forEach(function(g){(GR[g]||[]).forEach(function(el){el.style.setProperty('--d',((parseFloat(el.style.getPropertyValue('--d'))||0)+.55).toFixed(2)+'s')})});
   GR.forEach(function(list,g){
     var s=document.createElement('i');s.className='e sn';
     s.style.setProperty('--x',0);s.style.setProperty('--y',GB[g]);s.style.setProperty('--w',2124);s.style.setProperty('--h',GB[g+1]-GB[g]);
