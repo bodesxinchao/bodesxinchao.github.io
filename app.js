@@ -31,10 +31,24 @@ function sentinel(el){
   ['--x','--y','--w','--h'].forEach(function(k){s.style.setProperty(k,el.style.getPropertyValue(k))});
   el.parentNode.insertBefore(s,el);SN.set(s,el);SENT.push(s);return s;
 }
+/* Home page: every section reveals as ONE group (all of its elements together), in page order.
+   GB = design-y where each section starts: hero, landing, thiệp, social, poster, 10 ngày, quy trình, giúp bạn, about, FAQ */
+var GB=[0,1345,3200,5360,6955,9015,11112,12980,14200,15836,16500];
+var hst=$('#hstage'),GR=[];
+function grp(el){var y=parseFloat(el.style.getPropertyValue('--y'))||0;for(var i=GB.length-2;i>0;i--)if(y>=GB[i])return i;return 0}
+function setIn(t,on){if(t.length!==undefined&&!t.classList){for(var i=0;i<t.length;i++)t[i].classList.toggle('in',on)}else t.classList.toggle('in',on)}
 if('IntersectionObserver' in window){
-  /* elements animate in when they scroll into view and out again when they leave (so it replays both ways) */
-  io=new IntersectionObserver(function(es){es.forEach(function(e){var t=SN.get(e.target);if(t)t.classList.toggle('in',e.isIntersecting)})},{rootMargin:'0px 0px -16% 0px',threshold:0});
-  $$('[data-r]').forEach(function(el){io.observe(sentinel(el))});
+  /* elements animate in when their section scrolls into view and out again when it leaves (so it replays both ways) */
+  io=new IntersectionObserver(function(es){es.forEach(function(e){var t=SN.get(e.target);if(t)setIn(t,e.isIntersecting)})},{rootMargin:'0px 0px -16% 0px',threshold:0});
+  $$('[data-r]').forEach(function(el){
+    if(hst&&hst.contains(el)){var g=grp(el);(GR[g]=GR[g]||[]).push(el)}
+    else io.observe(sentinel(el));
+  });
+  GR.forEach(function(list,g){
+    var s=document.createElement('i');s.className='e sn';
+    s.style.setProperty('--x',0);s.style.setProperty('--y',GB[g]);s.style.setProperty('--w',2124);s.style.setProperty('--h',GB[g+1]-GB[g]);
+    hst.appendChild(s);SN.set(s,list);SENT.push(s);io.observe(s);
+  });
 }else{$$('[data-r]').forEach(function(el){el.classList.add('in')})}
 
 /* the last screenful of a page can never reach the 16% trigger line, so reveal it once the page is scrolled to the end */
@@ -45,7 +59,7 @@ window.addEventListener('scroll',function(){
     rafB=0;
     var de=document.documentElement;
     if(window.scrollY+window.innerHeight<de.scrollHeight-3)return;
-    SENT.forEach(function(s){var r=s.getBoundingClientRect();if(r.height&&r.top<window.innerHeight&&r.bottom>0){var t=SN.get(s);if(t)t.classList.add('in')}});
+    SENT.forEach(function(s){var r=s.getBoundingClientRect();if(r.height&&r.top<window.innerHeight&&r.bottom>0){var t=SN.get(s);if(t)setIn(t,true)}});
   });
 },{passive:true});
 
