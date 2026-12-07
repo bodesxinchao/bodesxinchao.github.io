@@ -104,6 +104,8 @@ img.e{height:auto}
 /* ---------- detail page ---------- */
 .dbg{z-index:0}
 .tabbar{position:absolute;z-index:10;left:calc(-51*var(--u));right:calc(-51*var(--u));top:calc(-1*var(--u));height:calc(176*var(--u));background:var(--cream);border-top:calc(2.2*var(--u)) solid var(--navy);border-bottom:calc(2.2*var(--u)) solid var(--navy);display:flex;justify-content:center;align-items:flex-start;gap:calc(38*var(--u));padding-top:calc(50*var(--u))}
+.tabfix{position:fixed;z-index:50;top:var(--tbh);left:0;right:var(--sbw);container-type:inline-size;--u:calc(100cqw/2128)}
+.tabfix .tabbar{position:relative;left:auto;right:auto;top:auto;box-shadow:0 calc(3*var(--u)) calc(9*var(--u)) rgba(0,0,0,.13)}
 .tab{position:relative;height:calc(77*var(--u));padding:0 calc(12*var(--u));display:inline-flex;align-items:center;border-radius:calc(21*var(--u));font:calc(40*var(--u))/1 'LoT';color:var(--navy);background:transparent;border:0;cursor:pointer;white-space:nowrap;transition:background .25s var(--ease),color .25s var(--ease),transform .15s var(--ease)}
 .tab::after{content:'';position:absolute;left:calc(12*var(--u));right:calc(12*var(--u));top:calc(62*var(--u));height:calc(2*var(--u));background:var(--navy);transform-origin:left;transition:transform .3s var(--ease),opacity .2s}
 .tab.on{background:var(--navy);color:#fff}
