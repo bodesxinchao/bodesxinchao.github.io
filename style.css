@@ -99,7 +99,7 @@ img.e{height:auto}
 .js [data-r="wipe"].in{-webkit-mask-size:100% 100%;mask-size:100% 100%}
 .sn{visibility:hidden;pointer-events:none}
 .static [data-r],.static [data-r].in{opacity:1!important;transform:none!important;-webkit-mask:none!important;mask:none!important;transition:none!important}
-@media(prefers-reduced-motion:reduce){.js [data-r]{opacity:1;transform:none;-webkit-mask:none;mask:none;transition:none}.mq{animation:none}}
+/* effects always play */
 
 /* ---------- detail page ---------- */
 .dbg{z-index:0}
